@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: payment-service
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  datasource:
+    username: root
+    password: root
+    url: jdbc:mysql://mysql-payment:3306/paymentdb?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+
+server:
+  port: 8083
+
+# Feign logging configuration
+feign:
+  client:
+    config:
+      default:
+        loggerLevel: FULL
+        connectTimeout: 5000
+        readTimeout: 10000
+
+# Logging levels
+logging:
+  level:
+    com.onlinecourse.paymentservice.feign: DEBUG
+    com.onlinecourse.paymentservice.config.FeignConfig: DEBUG
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://service-registry:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: false
+    hostname: payment-service
+    instance-id: payment-service
